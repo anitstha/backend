@@ -1,11 +1,19 @@
-import express from 'express'
+const express = require("express");
+const app = express();
 
-const app = express()
+// middleware
+app.use(function (req, res, next) {
+  console.log("Middleware run");
+  next();
 
-app.get('/', (req, res) => {
-  res.send('Hello World')
 })
 
-app.listen(3000, () => {
-  console.log('Server is running on http://localhost:3000')
+app.get("/", function (req, res) {
+  res.send("Home Page");
 })
+
+app.get("/profile", function (req, res) {
+  res.send("Profile Page");
+})
+
+app.listen(3000);
